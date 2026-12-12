@@ -1,4 +1,4 @@
-# hw-preflight
+# Rack Guard – Automated System Health and Configuration Validation Platform                     
 
 `hw-preflight` is a Linux hardware pre-flight check runner: 24 checks
 across CPU, memory, disk, kernel, thermal, serial, network, GPIO, I2C,
@@ -229,6 +229,4 @@ rationale, the C++ binding decision, and tier-by-tier mocking strategy.
   `/sys` directly; cross-platform support would require a parallel
   registry rather than a thin abstraction. Linux-only by design.
 
-## License
 
-MIT — see [`LICENSE`](LICENSE).
