@@ -1,0 +1,258 @@
+{
+  "checks": [
+    {
+      "duration_ms": 0.511,
+      "expected": {
+        "allowed": [
+          "tsc",
+          "kvm-clock",
+          "xen",
+          "arch_sys_counter"
+        ]
+      },
+      "measured": {
+        "current": "tsc"
+      },
+      "name": "clock_source",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.277,
+      "expected": {
+        "min_count": 2
+      },
+      "measured": {
+        "cpu_count": 4
+      },
+      "name": "cpu_count",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.414,
+      "expected": {
+        "required": [
+          "sse4_2"
+        ]
+      },
+      "measured": {
+        "extension_available": false,
+        "feature_count": 102
+      },
+      "name": "cpu_features",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.182,
+      "expected": {
+        "min_bytes": 1073741824
+      },
+      "measured": {
+        "free_bytes": 95243603968,
+        "path": "/"
+      },
+      "name": "disk_free",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.277,
+      "expected": {
+        "min_chips": 0
+      },
+      "measured": {
+        "chip_count": 0,
+        "chips": []
+      },
+      "name": "gpio_chips",
+      "reason": "no gpiochips exposed",
+      "status": "unavailable"
+    },
+    {
+      "duration_ms": 0.511,
+      "expected": {
+        "min_buses": 0
+      },
+      "measured": {
+        "bus_count": 0,
+        "buses": []
+      },
+      "name": "i2c_bus_present",
+      "reason": "no /dev/i2c-* nodes (no I2C buses on host)",
+      "status": "unavailable"
+    },
+    {
+      "duration_ms": 0.352,
+      "expected": {
+        "any_of": [
+          "loop"
+        ]
+      },
+      "measured": {
+        "found": [],
+        "loaded_count": 57
+      },
+      "name": "kernel_module_loaded",
+      "reason": "none of ['loop'] loaded",
+      "status": "fail"
+    },
+    {
+      "duration_ms": 0.319,
+      "expected": {
+        "min_version": "5.10.0"
+      },
+      "measured": {
+        "parsed": [
+          6,
+          17,
+          0
+        ],
+        "release": "6.17.0-1010-azure"
+      },
+      "name": "kernel_version",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.28,
+      "expected": {
+        "factor": 1.5,
+        "max_loadavg_1min": 6.0
+      },
+      "measured": {
+        "cpu_count": 4,
+        "loadavg_1min": 1.28
+      },
+      "name": "loadavg_short",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.354,
+      "expected": {
+        "min_bytes": 268435456
+      },
+      "measured": {
+        "bytes": 15627517952
+      },
+      "name": "memory_available",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.322,
+      "expected": {
+        "min_bytes": 1073741824
+      },
+      "measured": {
+        "bytes": 16766431232
+      },
+      "name": "memory_total",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 1.858,
+      "expected": null,
+      "measured": {
+        "routes": [
+          "default via 10.1.0.1 dev eth0 proto dhcp src 10.1.1.133 metric 100 "
+        ]
+      },
+      "name": "network_default_route",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 1.794,
+      "expected": {
+        "baud": 115200,
+        "response_regex": "^OK",
+        "send": "AT\r\n",
+        "timeout_seconds": 1.0
+      },
+      "measured": {
+        "error": "serial error: [Errno 13] could not open port /dev/ttyS0: [Errno 13] Permission denied: '/dev/ttyS0'",
+        "path": "/dev/ttyS0"
+      },
+      "name": "serial_handshake",
+      "reason": "serial error: [Errno 13] could not open port /dev/ttyS0: [Errno 13] Permission denied: '/dev/ttyS0'",
+      "status": "unavailable"
+    },
+    {
+      "duration_ms": 0.269,
+      "expected": {
+        "by_id_glob": "/dev/serial/by-id/*",
+        "candidates": [
+          "/dev/ttyS0",
+          "/dev/ttyUSB0"
+        ],
+        "env_override": "HW_PREFLIGHT_SERIAL_PATH"
+      },
+      "measured": {
+        "path": "/dev/ttyS0"
+      },
+      "name": "serial_port_present",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0.167,
+      "expected": {
+        "units": []
+      },
+      "measured": null,
+      "name": "service_unit_active",
+      "reason": "no service units configured",
+      "status": "skip"
+    },
+    {
+      "duration_ms": 0.155,
+      "expected": {
+        "require_swap_disabled": false
+      },
+      "measured": null,
+      "name": "swap_disabled",
+      "reason": "swap-disabled requirement not enforced by config",
+      "status": "skip"
+    },
+    {
+      "duration_ms": 0.279,
+      "expected": {
+        "max_milli_celsius": 80000
+      },
+      "measured": null,
+      "name": "thermal_max",
+      "reason": "no thermal zones in /sys/class/thermal",
+      "status": "unavailable"
+    },
+    {
+      "duration_ms": 73.929,
+      "expected": {
+        "ntp_synchronized": "yes"
+      },
+      "measured": {
+        "ntp_synchronized": "yes"
+      },
+      "name": "time_sync",
+      "reason": null,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-05-07T08:47:31.952682+00:00",
+  "host": {
+    "cpu_count": 4,
+    "hostname": "ubuntu-runner",
+    "kernel": "6.17.0-1010-azure"
+  },
+  "started_at": "2026-05-07T08:47:31.870149+00:00",
+  "summary": {
+    "fail": 1,
+    "pass": 11,
+    "skip": 2,
+    "total": 18,
+    "unavailable": 4
+  }
+}
